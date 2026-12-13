@@ -1,48 +1,131 @@
-# ytplamo (macOS / Apple Silicon)
+<div align="center">
 
-YouTubeを再生しながら、PLaMo 3 Translateで翻訳した字幕を表示するアプリです。
+# 🎬 ytplamo
 
-## インストール
+**YouTubeを観ながら、そのまま日本語字幕。**<br>
+PLaMo 3 Translate と Whisper を Mac の中で動かす翻訳プレーヤー
+
+![macOS](https://img.shields.io/badge/macOS-Apple_Silicon-000000?style=flat-square&logo=apple&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![MLX](https://img.shields.io/badge/MLX-on--device-8A2BE2?style=flat-square)
+![Model](https://img.shields.io/badge/PLaMo_3-Translate-1f5fbf?style=flat-square)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
+  <img src="docs/light.png" width="880" alt="ytplamoのメイン画面。左に動画と翻訳字幕、右に字幕一覧">
+</picture>
+
+<sub>画面はサンプルです（映像と字幕の文章は撮影用に差し替えています）</sub>
+
+</div>
+
+---
+
+## ✨ できること
+
+| | 機能 | 内容 |
+|:-:|---|---|
+| 💬 | **字幕翻訳** | 動画の字幕を、再生位置の近くから順に翻訳 |
+| 🎙️ | **音声翻訳** | Whisperで文字起こしして翻訳。字幕の無い動画もOK |
+| 🖱️ | **自由な字幕配置** | ドラッグで好きな場所へ。別ウィンドウにも分離 |
+| 📜 | **字幕一覧** | クリックでその位置へジャンプ |
+| 💾 | **書き出し** | SRT保存・コピー |
+| 🌗 | **テーマ** | ライト / ダーク / システム連動 |
+
+翻訳と文字起こしは Mac の中で実行します。動画と字幕の取得、初回のモデルダウンロードにはネット接続が必要です。
+
+## 🪟 字幕ウィンドウ
+
+字幕だけを切り離して、画面の好きな場所に常に手前で表示できます。
+
+<div align="center">
+  <img src="docs/subtitle-window.png" width="720" alt="翻訳と原文を表示した字幕ウィンドウ">
+</div>
+
+## 🚀 はじめかた
+
+[Homebrew](https://brew.sh) が必要です。
 
 ```bash
 brew install python@3.12 ffmpeg deno
+
 git clone https://github.com/kum4423/ytplamo.git
 cd ytplamo
 bash install.sh
+
 open ~/Applications/ytplamo.app
 ```
 
-更新するときは `git pull` してから `bash install.sh` です（yt-dlp も新しくなります）。
-初回の再生時に翻訳モデル（字幕の無い動画では Whisper も）をダウンロードします。
+初回の再生時に翻訳モデル（音声翻訳では Whisper も）をダウンロードします。
 
-## 使い方
-- URLを貼り付けて Enter
-- 字幕はアプリのウィンドウ内のどこへでもドラッグできます（ダブルクリックで元の位置へ）
-- 「字幕を別ウィンドウに」で、字幕を画面の好きな場所へ置けます（常に手前、端をドラッグでサイズ変更）。
-  本体ウィンドウは最小化せずに開いておいてください。他のアプリのフルスクリーン上には出ません
-- 上の「字幕翻訳 / 音声翻訳」で切り替え。音声翻訳は字幕を使わず、Whisperで文字起こしして翻訳します
-  （字幕翻訳でも、字幕が無い動画は自動で音声から翻訳します）
-- 右の一覧を押すと、その位置から再生
-- 「SRTで保存」はダウンロードフォルダに保存
-- 「大きく表示」で全画面（Esc で戻る。動画をクリックした直後は、下の「元の表示に戻す」を使う）
-- 外観はシステム / ライト / ダーク
+**更新**
 
-## うまくいかないとき
-- ログ: `~/Library/Logs/ytplamo.log`
-- ターミナルから直接起動すると、エラーがその場で見えます:
-  `"$HOME/Library/Application Support/ytplamo/venv/bin/python" "$HOME/Library/Application Support/ytplamo/app/app.py"`
-- 画面だけ確認（モデル不要）: `python3 server.py --mock` を実行して http://127.0.0.1:8765/ を開く
+```bash
+git pull
+bash install.sh
+```
 
-## 制限
-- 投稿者が埋め込みを禁止している動画は、アプリ内で再生できません
-- ライブ配信は未対応
-- 字幕の無い動画は20秒ごとに文字起こしするため、境目で文が切れることがあります
-- Dock上の表示名やアイコンが Python のものになることがあります
+## 🎮 使い方
 
-## アンインストール
+1. YouTubeのURLを貼り付けて <kbd>Enter</kbd>
+2. 上のスイッチで **字幕翻訳 / 音声翻訳** を選ぶ
+3. 「設定」で元の言語・翻訳先・モデルを選ぶ
+
+| 操作 | 動き |
+|---|---|
+| 字幕をドラッグ | 移動 |
+| 字幕をダブルクリック | 元の位置へ戻す |
+| 字幕一覧をクリック | その位置から再生 |
+| <kbd>Esc</kbd> | 大きい表示を終了（動画をクリックした直後は画面のボタンを使用） |
+
+## 🧠 モデル
+
+| サイズ | 特徴 |
+|---|---|
+| `0.8B` | 最速 |
+| `2B` | 推奨（初期設定） |
+| `8B` | 高品質 |
+
+## 🛠️ 困ったときは
+
+<details>
+<summary><b>ログを見る・直接起動する</b></summary>
+
+ログは `~/Library/Logs/ytplamo.log` にあります。ターミナルから直接起動すると、エラーがその場で見えます。
+
+```bash
+cd "$HOME/Library/Application Support/ytplamo"
+venv/bin/python app/app.py
+```
+</details>
+
+<details>
+<summary><b>モデル無しで画面だけ確認する</b></summary>
+
+```bash
+python3 server.py --mock   # http://127.0.0.1:8765/ を開く
+```
+</details>
+
+<details>
+<summary><b>制限事項</b></summary>
+
+- 投稿者が埋め込みを禁止している動画は再生できません
+- ライブ配信は未対応です
+- 音声翻訳は20秒ごとに文字起こしするため、境目で文が切れることがあります
+- 字幕の別ウィンドウを使うときは、本体を最小化しないでください
+- 別ウィンドウは、他のアプリのフルスクリーン上には表示されません
+- Dockの表示名やアイコンがPythonのものになることがあります
+</details>
+
+<details>
+<summary><b>アンインストール</b></summary>
+
 `~/Applications/ytplamo.app` と `~/Library/Application Support/ytplamo` を削除します。
 モデルは `~/.cache/huggingface/hub` にあります。
+</details>
 
-## ライセンス
-翻訳モデルは PLaMo Community License です。商用利用する場合は条件を確認してください。
-モデル付属のコードを実行する設定（trust_remote_code）で読み込みます。
+## 📄 ライセンス
+
+翻訳モデルは **PLaMo Community License** です。商用利用する場合は条件を確認してください。
+モデルは、付属のコードを実行する設定（`trust_remote_code`）で読み込みます。
