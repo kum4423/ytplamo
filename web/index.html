@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ytplamo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <form id="open">
+    <input id="url" aria-label="動画のURL" placeholder="YouTubeのURLを貼り付けて Enter" autocomplete="off" spellcheck="false">
+    <button class="primary">開く</button>
+  </form>
+  <div id="mode" role="group" aria-label="翻訳する対象">
+    <button type="button" data-mode="subs" aria-pressed="true">字幕翻訳</button>
+    <button type="button" data-mode="audio" aria-pressed="false">音声翻訳</button>
+  </div>
+  <select id="theme" aria-label="外観">
+    <option value="system">システムに合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option>
+  </select>
+  <button id="settingsBtn" aria-expanded="false" aria-controls="settings">設定</button>
+</header>
+
+<div id="settings" hidden>
+  <label>元の言語
+    <select id="src">
+      <option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option>
+      <option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option>
+      <option value="ru">Русский</option><option value="it">Italiano</option><option value="pt">Português</option>
+      <option value="auto">自動判定（音声から）</option>
+    </select></label>
+  <label>翻訳先
+    <select id="target">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option>
+    </select></label>
+  <label>モデル
+    <select id="model">
+      <option value="0.8b">0.8B（最速）</option><option value="2b">2B（推奨）</option><option value="8b">8B（高品質）</option>
+    </select></label>
+  <label><input type="checkbox" id="bilingual">字幕に原文も表示</label>
+  <label>文字の大きさ<input type="range" id="fontSize" min="14" max="48" step="2"></label>
+  <button id="resetPos">字幕の位置を戻す</button>
+</div>
+
+<main>
+  <section id="stage">
+    <div id="screen">
+      <div id="player"></div>
+      <div id="empty">YouTubeのURLを貼り付けると、翻訳字幕つきで再生します</div>
+    </div>
+    <div id="meta">
+      <div id="title"></div>
+      <div id="status" role="status"></div>
+      <div id="tools">
+        <button id="detach">字幕を別ウィンドウに</button>
+        <button id="wide">大きく表示</button>
+        <button id="listBtn">字幕一覧を隠す</button>
+      </div>
+    </div>
+  </section>
+  <aside id="side">
+    <div class="head"><h2>字幕一覧</h2><span>押すとその位置へ移動</span></div>
+    <div id="list"></div>
+    <div class="foot"><button id="save">SRTで保存</button><button id="copy">コピー</button></div>
+  </aside>
+</main>
+<div id="sub" hidden><div id="subT"></div><div id="subO"></div></div>
+<script src="/app.js"></script>
+</body>
+</html>

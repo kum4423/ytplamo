@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ytplamo 字幕</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #121317; color: #fff; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 40px; box-sizing: border-box;
+    text-align: center; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.45;
+    cursor: move; user-select: none; -webkit-user-select: none; }
+  #t { font-weight: 700; }
+  #o { font-size: .62em; color: #c4c7ce; }
+  #hint { font-size: 14px; color: #b9bcc4; }
+  button { position: fixed; top: 6px; right: 8px; width: 28px; height: 28px; border-radius: 14px; border: 0; background: #2c2e34; color: #fff; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="close" aria-label="字幕ウィンドウを閉じる">×</button>
+<div id="hint">ドラッグで好きな場所へ移動できます</div>
+<div id="t"></div>
+<div id="o"></div>
+<script src="/sub.js"></script>
+</body>
+</html>
