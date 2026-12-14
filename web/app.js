@@ -345,11 +345,26 @@ $('copy').onclick = async () => {
   flash('字幕をコピーしました');
 };
 
+const ICONS = { A1: 'バイオレット', A2: 'オーシャン', A3: 'サンセット', A4: 'エメラルド', A5: 'グラファイト', A6: 'パール',
+  B: 'Material', C: '翻訳バブル', D: 'ミニマル' };
+function applyIcon() {
+  for (const b of $('icons').children) b.setAttribute('aria-pressed', String(b.dataset.icon === S.icon));
+}
+for (const [key, name] of Object.entries(ICONS)) {
+  const b = Object.assign(document.createElement('button'), { type: 'button', title: name });
+  b.dataset.icon = key;
+  b.setAttribute('aria-label', `アイコン ${key} ${name}`);
+  b.append(Object.assign(document.createElement('img'), { src: `/icons/${key}.png`, alt: '' }),
+    Object.assign(document.createElement('span'), { textContent: key }));
+  b.onclick = () => { save({ icon: key }); applyIcon(); };
+  $('icons').appendChild(b);
+}
+
 (async () => {
   S = await api('/api/settings');
   for (const k of ['theme', 'src', 'target', 'model', 'fontSize']) $(k).value = S[k];
   $('bilingual').checked = S.bilingual;
-  applyTheme(); applyList(); applyMode(); place();
+  applyTheme(); applyList(); applyMode(); applyIcon(); place();
   setInterval(tick, 150);
   poll();
 })();

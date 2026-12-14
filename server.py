@@ -15,9 +15,11 @@ WEB = Path(__file__).resolve().parent / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"),
           "/sub.html": ("sub.html", "text/html"), "/sub.js": ("sub.js", "text/javascript")}
+ICONS = ("A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "D")
+STATIC.update({f"/icons/{k}.png": (f"icons/{k}.png", "image/png") for k in ICONS})
 VID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DEFAULTS = {"theme": "system", "src": "en", "target": "ja", "model": "2b", "bilingual": False,
-            "fontSize": 24, "pos": {"x": 0.5, "y": 0.82}, "sidebar": True, "mode": "subs", "subWindow": None}
+            "fontSize": 24, "pos": {"x": 0.5, "y": 0.82}, "sidebar": True, "mode": "subs", "icon": "A5", "subWindow": None}
 
 
 def srt_time(t):
@@ -42,6 +44,7 @@ class App:
         self.settings_file = Path(data_dir) / "settings.json"
         self.export_dir = Path(export_dir)
         self.job = None
+        self.on_icon = None  # アイコン変更をアプリ側へ伝える
         self.now = {"text": "", "orig": ""}  # 別ウィンドウに出す今の字幕
         self.lock = threading.Lock()
 
@@ -50,7 +53,10 @@ class App:
             saved = json.loads(self.settings_file.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             saved = {}
-        return {**DEFAULTS, **{k: v for k, v in saved.items() if k in DEFAULTS}}
+        s = {**DEFAULTS, **{k: v for k, v in saved.items() if k in DEFAULTS}}
+        if s["icon"] not in ICONS:
+            s["icon"] = DEFAULTS["icon"]
+        return s
 
     def save_settings(self, changes):
         with self.lock:
@@ -149,7 +155,12 @@ def make_server(app, port=0):
             path = urlparse(self.path).path
             vid = str(body.get("vid", ""))
             if path == "/api/settings":
-                return self._send(app.save_settings(body))
+                if "icon" in body and body["icon"] not in ICONS:
+                    return self._send({"error": "bad params"}, 400)
+                saved = app.save_settings(body)
+                if "icon" in body and app.on_icon:
+                    app.on_icon(saved["icon"])
+                return self._send(saved)
             if path == "/api/now":
                 app.now = {k: str(body.get(k, ""))[:2000] for k in ("text", "orig")}
                 return self._send({"ok": True})

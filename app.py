@@ -14,6 +14,28 @@ import webview  # noqa: E402
 
 from server import App, make_server  # noqa: E402
 
+ICON_DIR = Path(__file__).resolve().parent / "web" / "icons"
+BUNDLE = Path.home() / "Applications/ytplamo.app"
+
+
+def apply_icon(key):
+    """Dock（起動中）と Finder のアプリアイコンを切り替える。"""
+    try:
+        from AppKit import NSApplication, NSImage, NSWorkspace
+        from PyObjCTools import AppHelper
+    except ImportError:
+        return
+
+    def run():  # AppKit はメインスレッドで呼ぶ
+        image = NSImage.alloc().initWithContentsOfFile_(str(ICON_DIR / f"{key}.png"))
+        if image is None:
+            return
+        NSApplication.sharedApplication().setApplicationIconImage_(image)
+        if BUNDLE.exists() and not NSWorkspace.sharedWorkspace().setIcon_forFile_options_(image, str(BUNDLE), 0):
+            print("[icon] Finder のアイコンを変更できませんでした", flush=True)
+
+    AppHelper.callAfter(run)
+
 
 class Api:
     """画面の JavaScript から呼ぶウィンドウ操作。"""
@@ -75,7 +97,8 @@ def main():
         "ytplamo", api._url, js_api=api,
         width=1200, height=760, min_size=(760, 500), text_select=True)
     api._window.events.closed += api._main_closed
-    webview.start()
+    app.on_icon = apply_icon
+    webview.start(lambda: apply_icon(app.settings()["icon"]))
 
     if app.job:
         app.job.cancel.set()
