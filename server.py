@@ -15,7 +15,7 @@ WEB = Path(__file__).resolve().parent / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"),
           "/sub.html": ("sub.html", "text/html"), "/sub.js": ("sub.js", "text/javascript")}
-ICONS = ("A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "D")
+ICONS = ("A1", "A2", "A3", "A4", "A5", "A6")
 STATIC.update({f"/icons/{k}.png": (f"icons/{k}.png", "image/png") for k in ICONS})
 VID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DEFAULTS = {"theme": "system", "src": "en", "target": "ja", "model": "2b", "bilingual": False,

@@ -42,10 +42,10 @@ header { height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 
 }
 #settings { max-height: calc(100vh - 68px); overflow-y: auto; }
 #settings > * { flex-shrink: 0; }
-#icons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+#icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 #icons button { height: auto; padding: 2px; background: transparent; border: 2px solid transparent; border-radius: 12px; }
 #icons button[aria-pressed="true"] { border-color: var(--accent); background: var(--active); }
-#icons img { display: block; width: 100%; }
+#icons img { display: block; width: 56px; margin: 0 auto; }
 #icons span { display: block; font-size: 11px; color: var(--muted); }
 #settings label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #settings label:has([type=checkbox]) { justify-content: flex-start; }

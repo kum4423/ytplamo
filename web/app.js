@@ -345,8 +345,7 @@ $('copy').onclick = async () => {
   flash('字幕をコピーしました');
 };
 
-const ICONS = { A1: 'バイオレット', A2: 'オーシャン', A3: 'サンセット', A4: 'エメラルド', A5: 'グラファイト', A6: 'パール',
-  B: 'Material', C: '翻訳バブル', D: 'ミニマル' };
+const ICONS = { A1: 'バイオレット', A2: 'オーシャン', A3: 'サンセット', A4: 'エメラルド', A5: 'グラファイト', A6: 'パール' };
 function applyIcon() {
   for (const b of $('icons').children) b.setAttribute('aria-pressed', String(b.dataset.icon === S.icon));
 }
