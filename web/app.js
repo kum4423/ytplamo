@@ -23,7 +23,7 @@ let current = null, lastTime = 0, notice = '', noticeUntil = 0;
 async function api(path, body) {
   const r = await fetch(path, {
     method: body ? 'POST' : 'GET',
-    headers: { 'X-Ytplamo': '1', 'Content-Type': 'application/json' },
+    headers: { 'X-Koemoji': '1', 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await r.json();
@@ -267,7 +267,7 @@ $('detach').onclick = async () => {
   const on = !detached;
   try {
     if (window.pywebview?.api) await window.pywebview.api.set_subtitle_window(on);
-    else if (on) popup = window.open('/sub.html', 'ytplamo-sub', 'width=800,height=150');
+    else if (on) popup = window.open('/sub.html', 'koemoji-sub', 'width=800,height=150');
     else popup?.close();
     window.setDetached(on);
   } catch { flash('字幕ウィンドウを開けませんでした'); }

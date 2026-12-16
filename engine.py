@@ -172,7 +172,7 @@ class Job:
         self.source = None  # "subs" | "audio"
         self.cancel = threading.Event()
         self.lock = threading.Lock()
-        self.work = Path(tempfile.mkdtemp(prefix="ytplamo_"))
+        self.work = Path(tempfile.mkdtemp(prefix="koemoji_"))
         self.thread = threading.Thread(target=self.run, daemon=True)
         self.thread.start()
 

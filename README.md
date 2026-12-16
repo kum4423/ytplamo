@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/icon.png" width="128" alt="ytplamoのアイコン">
+<img src="docs/icon.png" width="128" alt="KoeMojiのアイコン">
 
-# ytplamo
+# KoeMoji
+
+### KoeMoji Translate
 
 **YouTubeを観ながら、そのまま日本語字幕。**<br>
 PLaMo 3 Translate と Whisper を Mac の中で動かす翻訳プレーヤー
@@ -14,7 +16,7 @@ PLaMo 3 Translate と Whisper を Mac の中で動かす翻訳プレーヤー
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
-  <img src="docs/light.png" width="880" alt="ytplamoのメイン画面。左に動画と翻訳字幕、右に字幕一覧">
+  <img src="docs/light.png" width="880" alt="KoeMojiのメイン画面。左に動画と翻訳字幕、右に字幕一覧">
 </picture>
 
 <sub>画面はサンプルです（映像と字幕の文章は撮影用に差し替えています）</sub>
@@ -52,11 +54,11 @@ PLaMo 3 Translate と Whisper を Mac の中で動かす翻訳プレーヤー
 ```bash
 brew install python@3.12 ffmpeg deno
 
-git clone https://github.com/kum4423/ytplamo.git
-cd ytplamo
+git clone https://github.com/kum4423/koemoji.git
+cd koemoji
 bash install.sh
 
-open ~/Applications/ytplamo.app
+open ~/Applications/KoeMoji.app
 ```
 
 初回の再生時に翻訳モデル（音声翻訳では Whisper も）をダウンロードします。
@@ -67,6 +69,10 @@ open ~/Applications/ytplamo.app
 git pull
 bash install.sh
 ```
+
+> [!NOTE]
+> 旧名称（ytplamo）からの更新: `install.sh` が設定とデータを `KoeMoji` に引き継ぎ、旧アプリ `ytplamo.app` を削除します。
+> 既存のクローンは、ディレクトリ名はそのままで `git remote set-url origin https://github.com/kum4423/koemoji.git` を実行すると、新しいURLを向きます（旧URLも自動で転送されます）。
 
 ## 🎮 使い方
 
@@ -94,10 +100,10 @@ bash install.sh
 <details>
 <summary><b>ログを見る・直接起動する</b></summary>
 
-ログは `~/Library/Logs/ytplamo.log` にあります。ターミナルから直接起動すると、エラーがその場で見えます。
+ログは `~/Library/Logs/KoeMoji.log` にあります。ターミナルから直接起動すると、エラーがその場で見えます。
 
 ```bash
-cd "$HOME/Library/Application Support/ytplamo"
+cd "$HOME/Library/Application Support/KoeMoji"
 venv/bin/python app/app.py
 ```
 </details>
@@ -125,7 +131,7 @@ python3 server.py --mock   # http://127.0.0.1:8765/ を開く
 <details>
 <summary><b>アンインストール</b></summary>
 
-`~/Applications/ytplamo.app` と `~/Library/Application Support/ytplamo` を削除します。
+`~/Applications/KoeMoji.app` と `~/Library/Application Support/KoeMoji` を削除します。
 モデルは `~/.cache/huggingface/hub` にあります。
 </details>
 

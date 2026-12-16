@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 let shown = false;
 async function poll() {
   try {
-    const d = await (await fetch('/api/now', { headers: { 'X-Ytplamo': '1' } })).json();
+    const d = await (await fetch('/api/now', { headers: { 'X-Koemoji': '1' } })).json();
     if (d.text) shown = true;
     $('hint').hidden = shown;
     $('t').textContent = d.text;

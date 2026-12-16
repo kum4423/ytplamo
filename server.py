@@ -83,10 +83,10 @@ class App:
         if not j or j.vid != vid or not j.cues:
             raise ValueError("保存できる字幕がまだありません")
         self.export_dir.mkdir(parents=True, exist_ok=True)
-        path = self.export_dir / f"ytplamo-{vid}.{j.target}.srt"
+        path = self.export_dir / f"koemoji-{vid}.{j.target}.srt"
         n = 2
         while path.exists():
-            path = self.export_dir / f"ytplamo-{vid}.{j.target} ({n}).srt"
+            path = self.export_dir / f"koemoji-{vid}.{j.target} ({n}).srt"
             n += 1
         with j.lock:
             cues = list(j.cues)
@@ -115,7 +115,7 @@ def make_server(app, port=0):
 
         def _allowed(self):
             # 他のサイトからの呼び出しを弾く（独自ヘッダーは画面側だけが付けられる）
-            if self._local() and self.headers.get("X-Ytplamo") == "1":
+            if self._local() and self.headers.get("X-Koemoji") == "1":
                 return True
             self._send({"error": "forbidden"}, 403)
             return False
@@ -193,7 +193,7 @@ if __name__ == "__main__":  # 動作確認用: python server.py --mock
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--mock", action="store_true", help="モデルと YouTube からの取得を使わない")
-    ap.add_argument("--data", default=tempfile.mkdtemp(prefix="ytplamo_data_"))
+    ap.add_argument("--data", default=tempfile.mkdtemp(prefix="koemoji_data_"))
     a = ap.parse_args()
     print(f"http://127.0.0.1:{a.port}/  (mock={a.mock})", flush=True)
     make_server(App(a.data, a.data, a.mock), a.port).serve_forever()

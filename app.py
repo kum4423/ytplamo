@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ytplamo: YouTube を再生しながら PLaMo 3 Translate で字幕を翻訳する macOS アプリ。"""
+"""KoeMoji Translate: YouTube を再生しながら PLaMo 3 Translate で字幕・音声を翻訳する macOS アプリ。"""
 import os
 import sys
 import threading
@@ -15,7 +15,7 @@ import webview  # noqa: E402
 from server import App, make_server  # noqa: E402
 
 ICON_DIR = Path(__file__).resolve().parent / "web" / "icons"
-BUNDLE = Path.home() / "Applications/ytplamo.app"
+BUNDLE = Path.home() / "Applications/KoeMoji.app"
 
 
 def apply_icon(key):
@@ -57,7 +57,7 @@ class Api:
                 return
             box = self._app.settings()["subWindow"] or {}
             sub = webview.create_window(
-                "ytplamo 字幕", self._url + "sub.html", js_api=self,
+                "KoeMoji 字幕", self._url + "sub.html", js_api=self,
                 width=box.get("w", 820), height=box.get("h", 150), x=box.get("x"), y=box.get("y"),
                 min_size=(320, 80), frameless=True, easy_drag=True, on_top=True,
                 background_color="#121317")
@@ -86,7 +86,7 @@ class Api:
 
 
 def main():
-    data = Path.home() / "Library/Application Support/ytplamo"
+    data = Path.home() / "Library/Application Support/KoeMoji"
     app = App(data, Path.home() / "Downloads")
     srv = make_server(app)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -94,7 +94,7 @@ def main():
     api = Api(app)
     api._url = f"http://127.0.0.1:{srv.server_port}/"
     api._window = webview.create_window(
-        "ytplamo", api._url, js_api=api,
+        "KoeMoji", api._url, js_api=api,
         width=1200, height=760, min_size=(760, 500), text_select=True)
     api._window.events.closed += api._main_closed
     app.on_icon = apply_icon
